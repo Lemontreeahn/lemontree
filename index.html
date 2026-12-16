@@ -500,7 +500,7 @@ document.addEventListener('click',function(e){
   if(!e.target.closest('.askbox'))sug.classList.remove('on');});
 </script>
 <style>
-#wpop{position:fixed;inset:0;z-index:300;background:#14302b;display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wpop{touch-action:none;position:fixed;inset:0;z-index:300;background:#14302b;display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #wpop.on{display:flex}
 #wpop img{display:block;max-width:100vw;max-height:calc(100svh - 54px);width:auto;height:auto;object-fit:contain}
 #wpop p{color:#F2E9C9;font-size:.9rem;line-height:54px;height:54px;text-align:center;font-family:inherit}
@@ -510,13 +510,16 @@ document.addEventListener('click',function(e){
 <p>화면 아무 곳이나 누르면 홈페이지로 들어갑니다</p>
 </div>
 <script>
-(function(){var w=document.getElementById('wpop');if(!w)return;
+(function(){var w=document.getElementById('wpop'),g=document.getElementById('gate');if(!w||!g)return;
 if(new Date()>new Date('2027-02-27T23:59:00+09:00'))return;
-w.classList.add('on');
-function c(){w.classList.remove('on')}
-w.addEventListener('click',c);
-w.addEventListener('touchend',function(e){e.preventDefault();c()});
-document.addEventListener('keydown',function(){c()});
+var shown=false,t0=0;
+function show(){if(shown)return;shown=true;t0=Date.now();w.classList.add('on')}
+function hide(){if(Date.now()-t0<500)return;w.classList.remove('on')}
+function check(){if(g.classList.contains('out')||g.style.display==='none')show()}
+new MutationObserver(check).observe(g,{attributes:true,attributeFilter:['class','style']});
+w.addEventListener('click',hide);
+w.addEventListener('touchend',function(e){e.preventDefault();hide()});
+document.addEventListener('keydown',function(){if(shown)hide()});
 })();
 </script>
 </body>
