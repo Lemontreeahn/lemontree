@@ -499,5 +499,31 @@ document.getElementById('askgo').onclick=function(){
 document.addEventListener('click',function(e){
   if(!e.target.closest('.askbox'))sug.classList.remove('on');});
 </script>
+<style>
+#wpop{position:fixed;inset:0;z-index:300;background:rgba(35,33,32,.62);display:none;align-items:center;justify-content:center;padding:18px}
+#wpop.on{display:flex}
+#wpop .box{background:#FFFDF7;border-radius:14px;max-width:380px;width:100%;max-height:92svh;overflow:auto;box-shadow:0 14px 50px rgba(0,0,0,.35)}
+#wpop img{display:block;width:100%;height:auto;border-radius:14px 14px 0 0}
+#wpop .go{display:block;text-align:center;text-decoration:none;font-weight:700;background:#F2C21B;color:#232120;padding:15px;margin:14px 14px 8px;border-radius:10px}
+#wpop .row{display:flex;justify-content:space-between;padding:4px 14px 14px;gap:8px}
+#wpop button{border:0;background:none;font:inherit;font-size:.84rem;color:#6E6862;cursor:pointer;padding:10px 6px}
+</style>
+<div id="wpop" role="dialog" aria-modal="true" aria-label="겨울방학 미술특강 안내"><div class="box">
+<a href="/winter/"><img src="/winter/poster.jpg" width="1100" height="1556" alt="겨울방학 미술특강 포스터. 12월 29일부터 2월 27일까지"></a>
+<a class="go" href="/winter/">겨울방학 특강 자세히 보기</a>
+<div class="row"><button type="button" id="wpopDay">오늘 하루 보지 않기</button><button type="button" id="wpopX">닫고 홈페이지 보기</button></div>
+</div></div>
+<script>
+(function(){var w=document.getElementById('wpop');if(!w)return;var K='wpopHide',t=new Date(),d=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();
+if(t>new Date('2027-02-27T23:59:00+09:00'))return;
+try{if(localStorage.getItem(K)===d)return}catch(e){}
+w.classList.add('on');
+function c(){w.classList.remove('on')}
+document.getElementById('wpopX').onclick=c;
+document.getElementById('wpopDay').onclick=function(){try{localStorage.setItem(K,d)}catch(e){}c()};
+w.addEventListener('click',function(e){if(e.target===w)c()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')c()});
+})();
+</script>
 </body>
 </html>
